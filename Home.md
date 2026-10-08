@@ -32,7 +32,14 @@ ln -s /lustre/isaac24/proj/UTK0505/test2/ref/* /lustre/isaac24/proj/UTK0505/sary
 Comments 
 
 ```
-commands
+conda activate snps
+mkdir 01_fastqc
+cd 01_fastqc/
+for file in ../reads/*fastq.gz
+do
+    fastqc -t 2 $file
+done
+
 ```
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
