@@ -84,7 +84,7 @@ This gives the total reads, then the total bases, then the average read length f
 
 MultiQC report path and name: `_______`
 
-For each sample, report R1 + R2. Use the reference genome size above to calculate coverage.
+For each sample, report R1 + R2.
 
 | Sample | Reads before | Reads after | Mean length before | Mean length after |
 | --- | --- | --- | --- | --- |
