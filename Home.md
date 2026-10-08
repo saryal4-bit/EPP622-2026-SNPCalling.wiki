@@ -6,7 +6,7 @@
 
 **Each command needs a comment.** What are you running and why? No need to be too long, but something like "Running FastQC to check the quality of the reads."
 
-Your Name: - Somnath Aryal
+Your Name: -
 
 Server: -
 
@@ -17,7 +17,6 @@ Repository URL: -
 Create directory and symbolically link provided files.
 
 ```bash
-cd /lustre/isaac24/proj/UTK0505/saryal4/test2/
 commands
 ```
 
