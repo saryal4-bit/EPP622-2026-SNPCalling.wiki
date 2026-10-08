@@ -17,6 +17,7 @@ Repository URL: -
 Create directory and symbolically link provided files.
 
 ```bash
+cd /lustre/isaac24/proj/UTK0505/saryal4/test2/
 commands
 ```
 
