@@ -21,7 +21,8 @@ mkdir test2
 cd test2
 mkdir reads ref
 cd reads
-
+ln -s /lustre/isaac24/proj/UTK0505/test2/reads/*fastq.gz /lustre/isaac24/proj/UTK0505/saryal4/test2/reads
+ln -s /lustre/isaac24/proj/UTK0505/test2/ref/* /lustre/isaac24/proj/UTK0505/saryal4/test2/ref
 ```
 
 ## Step 1: Quality Control (FastQC + MultiQC)
