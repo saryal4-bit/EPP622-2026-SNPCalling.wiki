@@ -35,6 +35,8 @@ Comments
 conda activate snps
 mkdir 01_fastqc
 cd 01_fastqc/
+
+#for loop
 for file in ../reads/*fastq.gz
 do
     fastqc -t 2 $file
