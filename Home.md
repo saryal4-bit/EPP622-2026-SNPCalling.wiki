@@ -30,17 +30,25 @@ ln -s /lustre/isaac24/proj/UTK0505/test2/ref/* /lustre/isaac24/proj/UTK0505/sary
 ### Commands
 
 Comments 
-
+Setting up directory and environment for FastQC
 ```
 conda activate snps
 mkdir 01_fastqc
 cd 01_fastqc/
-
-
+```
+Runnning Loop to check the quality of reads using FastQC.
+```
 for file in ../reads/*fastq.gz
 do
     fastqc -t 2  -o . $file
 done
+```
+
+Using MultiQC to complile the FastQC results and using secure copy to send it to my computer.
+```
+multiqc -n multiqc_pretrimming . 
+
+scp saryal4@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/saryal4/test2/01_fastqc/multiqc_pretrimming.html .
 
 ```
 
@@ -55,19 +63,28 @@ done | column -t
 
 This gives the total reads, then the total bases, then the average read length for each file.
 
+../reads/Sample_A_R1.fastq.gz  804650  120697500  150.0
+../reads/Sample_A_R2.fastq.gz  804650  120697500  150.0
+../reads/Sample_B_R1.fastq.gz  160930  24139500   150.0
+../reads/Sample_B_R2.fastq.gz  160930  24139500   150.0
+../reads/Sample_C_R1.fastq.gz  804650  120697500  150.0
+../reads/Sample_C_R2.fastq.gz  804650  120697500  150.0
+../reads/Sample_D_R1.fastq.gz  804650  120697500  150.0
+../reads/Sample_D_R2.fastq.gz  804650  120697500  150.0
+
 ### Results
 
-MultiQC report path and name: `_______`
+MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/saryal4/test2/01_fastqc/multiqc_pretrimming.html`
 
 One sample has adapter and polyG issues, one sample has low quality, one sample has low coverage, and one is problem free. Label each sample below with its quality issues.
 For each sample, report R1 + R2.
 
 | Sample | Total reads | Total bases | Quality issues? |
 | --- | --- | --- | --- |
-| A | \- | \- | \- |
-| B | \- | \- | \- |
-| C | \- | \- | \- |
-| D | \- | \- | \- |
+| A | \- 1609300| \- 241395000 | \- Problem Free|
+| B | \- 321860| \- 48279000 | \- Low Coverage|
+| C | \- 1609300| \- 241395000| \- Adapter and PolyG issues|
+| D | \- 1609300| \- 241395000| \- Low Quality |
 
 ## Step 2: Read Trimming and Filtering (fastp)
 
@@ -78,9 +95,42 @@ ADVICE: Its easier to compare the reads pre and post trimming if you run multiqc
 ### Commands
 
 Comments 
+Making directories
+```
+mkdir 02_fastp
+cd 02_fastp/
+ln -s /lustre/isaac24/proj/UTK0505/test2/reads/*fastq.gz /lustre/isaac24/proj/UTK0505/saryal4/test2/02_fastp/
+mkdir fastp_trimmed
+cd fastp_trimmed/
+```
+For loop for FastP
+```
+nano fastp.sh
+
+for R1 in *_R1.fastq.gz
+do
+    basename=$(echo "$R1" | sed 's/_R1.fastq.gz//')
+    echo $R1
+    echo $basename
+    fastp   --in1 ${basename}_R1.fastq.gz \
+        --out1 fastp_trimmed/${basename}_R1.trimmed.fastq.gz \
+        --in2 ${basename}_R2.fastq.gz \
+        --out2 ${basename}_R2.trimmed.fastq.gz \
+        --detect_adapter_for_pe \
+        --trim_poly_g \
+        --thread 2 \
+        --json ${basename}.fastp.json \
+        --html ${basename}.fastp.html
+done
 
 ```
-commands
+Doing Multiqc for the trimmed reads
+
+```
+mkdir fastp_trimmed
+cd fastp_trimmed/
+cp *trimmed.fastq.gz fastp_trimmed/
+multiqc -n multiqc_posttrimming .
 ```
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
