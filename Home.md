@@ -101,7 +101,6 @@ mkdir 02_fastp
 cd 02_fastp/
 ln -s /lustre/isaac24/proj/UTK0505/test2/reads/*fastq.gz /lustre/isaac24/proj/UTK0505/saryal4/test2/02_fastp/
 mkdir fastp_trimmed
-cd fastp_trimmed/
 ```
 For loop for FastP
 ```
@@ -115,7 +114,7 @@ do
     fastp   --in1 ${basename}_R1.fastq.gz \
         --out1 fastp_trimmed/${basename}_R1.trimmed.fastq.gz \
         --in2 ${basename}_R2.fastq.gz \
-        --out2 ${basename}_R2.trimmed.fastq.gz \
+        --out2 fastp_trimmed/${basename}_R2.trimmed.fastq.gz \
         --detect_adapter_for_pe \
         --trim_poly_g \
         --thread 2 \
@@ -127,10 +126,19 @@ done
 Doing Multiqc for the trimmed reads
 
 ```
-mkdir fastp_trimmed
 cd fastp_trimmed/
-cp *trimmed.fastq.gz fastp_trimmed/
+nano fastqc.sh
+
+for file in *fastq.gz
+do
+    fastqc -t 2  -o . $file
+done
+
+bash fastqc.sh
+
 multiqc -n multiqc_posttrimming .
+
+scp saryal4@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/saryal4/test2/02_fastp/fastp_trimmed/multiqc_posttrimming.html .
 ```
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
@@ -144,9 +152,18 @@ done | column -t
 
 This gives the total reads, then the total bases, then the average read length for each file.
 
+Sample_A_R1.trimmed.fastq.gz  804650  120685966  150.0
+Sample_A_R2.trimmed.fastq.gz  804650  120685945  150.0
+Sample_B_R1.trimmed.fastq.gz  160930  24138101   150.0
+Sample_B_R2.trimmed.fastq.gz  160930  24138092   150.0
+Sample_C_R1.trimmed.fastq.gz  788629  99262858   125.9
+Sample_C_R2.trimmed.fastq.gz  788629  99240549   125.8
+Sample_D_R1.trimmed.fastq.gz  804650  120667096  150.0
+Sample_D_R2.trimmed.fastq.gz  804650  120667024  150.0
+
 ### Results
 
-MultiQC report path and name: `_______`
+MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/saryal4/test2/02_fastp/fastp_trimmed/multiqc_posttrimming.html`
 
 For each sample, report R1 + R2.
 
@@ -160,10 +177,78 @@ For each sample, report R1 + R2.
 ## Step 3: Alignment (bwa-mem2 + samtools)
 
 ### Commands
-Comments 
+
+Making directories for bwamem2
+```
+mkdir 03_bwamem2
+cd 03_bwamem2
+```
+Linking Reference and Trimmed files
+```
+ln -s /lustre/isaac24/proj/UTK0505/test2/ref/* .
+ln -s /lustre/isaac24/proj/UTK0505/saryal4/test2/02_fastp/fastp_trimmed/*trimmed.fastq.gz .
+```
+Making bash file to run the bwamem2
+```
+nano bwamem2.sh
+
+for R1 in ../02_fastp/fastp_trimmed/*_R1.trimmed.fastq.gz
+do
+    # Get R2 name by switching R1 with R2, retaining the full path
+    R2="${R1/_R1/_R2}"
+
+    # Find the short sample name - no path
+    # first, extract the filename from a full file path.
+    # The ## tells Bash to find the longest possible match from
+    # the beginning of the string and delete it.
+    # The */ matches any text ending with a forward slash.
+    SAMPLE="${R1##*/}"
+    # second, remove _R1.trimmed.fastq.gz from the file name
+    SAMPLE="${SAMPLE%_R1.trimmed.fastq.gz}"
+
+    echo "$R1"
+    echo "$R2"
+    echo "$SAMPLE"
+
+    bwa-mem2 mem \
+        sacCer3.fa \
+        -t 2 \
+        $R1 \
+        $R2 \
+      | samtools sort \
+        -@ 2 \
+        -o $SAMPLE.sorted.bam \
+        -
+
+    ## Build an index
+    samtools index "$SAMPLE.sorted.bam"
+
+done 
+
+bash bwamem2.sh
+```
+Checking Stats to make sure tha mapping worked
+```
+nano stats.sh
+
+for bamfile in *bam
+do
+	# The ${VAR%pattern} syntax removes "pattern" from the END of the value.
+	SAMPLE=${bamfile%.sorted.bam}
+	echo $SAMPLE
+
+	samtools stats -@ 2 $bamfile > $SAMPLE.stats.txt
+	samtools flagstat -@ 2 $bamfile > $SAMPLE.flagstat.txt
+	samtools coverage $bamfile > $SAMPLE.coverage.txt
+
+done
+```
+
+Creating MultiQC Report
 
 ```
-commands
+multiqc -n multiqc_postmapping .
+
 ```
 
 
@@ -183,10 +268,12 @@ MultiQC report path and name: `_______`
 ### Commands
 
 Comments 
+Making Directories
+```
+mkdir 04_bcftools
+cd 04_bcftools
+```
 
-```
-commands
-```
 
 ### Results
 
