@@ -302,7 +302,7 @@ bcftools stats  test2.raw.vcf.gz  > test2.raw.stats.txt
 
 ### Results
 
-bcftools stats report path and name: `_______`
+bcftools stats report path and name: `/lustre/isaac24/proj/UTK0505/saryal4/test2/04_bcftools/test2.raw.stats.txt`
 
 ## Step 5: Filtering (bcftools filter)
 
@@ -316,12 +316,16 @@ Stringent: exclude variants with a QUAL less than 30 or less than 10 total read 
 
 ```bash
 #filtering gentle
+bcftools filter -e 'QUAL<20 || INFO/DP<5' -o test2_gentle_filter.vcf.gz test2.raw.vcf.gz
 #filtering stringent
+bcftools filter -e 'QUAL<30 || INFO/DP<10 || MQ<40' -o test2_stringent_filter.vcf.gz test2.raw.vcf.gz
 ```
 
 ```bash
 # bcftools stats on gentle
+bcftools stats test2_gentle_filter.vcf.gz > test2_gentle_filter.stats.txt
 # bcftools stats on stringent
+bcftools stats test2_stringent_filter.vcf.gz > test2_stringent_filter.stats.txt
 ```
 
 ### Results
