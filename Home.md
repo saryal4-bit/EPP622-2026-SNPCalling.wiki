@@ -169,10 +169,10 @@ For each sample, report R1 + R2.
 
 | Sample | Reads before | Reads after | Mean length before | Mean length after |
 | --- | --- | --- | --- | --- |
-| A | \- | \- | \- | \- |
-| B | \- | \- | \- | \- |
-| C | \- | \- | \- | \- |
-| D | \- | \- | \- | \- |
+| A | \- 1609300| \-1609300 | \-150 | \-150 |
+| B | \- 321860| \- 321860| \- 150| \- 150|
+| C | \-1609300 | \- 1577258| \-150 | \- 125.85|
+| D | \- 1609300| \- 1609300 \- 150| \- 150|
 
 ## Step 3: Alignment (bwa-mem2 + samtools)
 
@@ -248,20 +248,21 @@ Creating MultiQC Report
 
 ```
 multiqc -n multiqc_postmapping .
+scp saryal4@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/saryal4/test2/03_bwamem2/multiqc_postmapping.html .
 
 ```
 
 
 ### Results
 
-MultiQC report path and name: `_______`
+MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/saryal4/test2/03_bwamem2/multiqc_postmapping.html`
 
 | Sample | % mapped | % properly paired | Mean depth |
 | --- | --- | --- | --- |
-| A | \- | \- | \- |
-| B | \- | \- | \- |
-| C | \- | \- | \- |
-| D | \- | \- | \- |
+| A | \- 100| \- 100| \- 20.0x|
+| B | \- 100| \- 100| \- 4.0x|
+| C | \- 100| \- 100| \- 16.4x|
+| D | \- 100| \- 100| \- 19.1x|
 
 ## Step 4: Variant Calling (bcftools mpileup + call)
 
@@ -273,7 +274,31 @@ Making Directories
 mkdir 04_bcftools
 cd 04_bcftools
 ```
+Making one bam file for all four samples
+```
+ls ../03_bwamem2/*bam > bam_list.txt
+```
+Running the bcftools
 
+```
+bcftools mpileup \
+  -Ou \
+  -q 5 \
+  -b bam_list.txt \
+  -f /lustre/isaac24/proj/UTK0505/test2/ref/sacCer3.fa \
+  -a AD,ADF,ADR,DP,SP | \
+bcftools call \
+  -m \
+  -v \
+  -Oz \
+  -o test2.raw.vcf.gz 
+
+```
+
+Stats for bcftools 
+```
+bcftools stats  test2.raw.vcf.gz  > test2.raw.stats.txt
+```
 
 ### Results
 
