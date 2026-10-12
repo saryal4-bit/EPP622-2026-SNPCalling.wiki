@@ -31,13 +31,13 @@ ln -s /lustre/isaac24/proj/UTK0505/test2/ref/* /lustre/isaac24/proj/UTK0505/sary
 
 Comments 
 Setting up directory and environment for FastQC
-```
+```bash
 conda activate snps
 mkdir 01_fastqc
 cd 01_fastqc/
 ```
 Runnning Loop to check the quality of reads using FastQC.
-```
+```bash
 for file in ../reads/*fastq.gz
 do
     fastqc -t 2  -o . $file
@@ -45,7 +45,7 @@ done
 ```
 
 Using MultiQC to complile the FastQC results and using secure copy to send it to my computer.
-```
+```bash
 multiqc -n multiqc_pretrimming . 
 
 scp saryal4@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/saryal4/test2/01_fastqc/multiqc_pretrimming.html .
@@ -54,7 +54,7 @@ scp saryal4@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/saryal4/test2/01_fa
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
 
-```
+```bash
 for f in *.fastq.gz; do
   echo -ne "$f\t"
   zcat "$f" | awk 'NR%4==2{r++; b+=length($0)} END{printf "%d\t%d\t%.1f\n", r, b, b/r}'
@@ -96,14 +96,14 @@ ADVICE: Its easier to compare the reads pre and post trimming if you run multiqc
 
 Comments 
 Making directories
-```
+```bash
 mkdir 02_fastp
 cd 02_fastp/
 ln -s /lustre/isaac24/proj/UTK0505/test2/reads/*fastq.gz /lustre/isaac24/proj/UTK0505/saryal4/test2/02_fastp/
 mkdir fastp_trimmed
 ```
 For loop for FastP
-```
+```bash
 nano fastp.sh
 
 for R1 in *_R1.fastq.gz
@@ -125,7 +125,7 @@ done
 ```
 Doing Multiqc for the trimmed reads
 
-```
+```bash
 cd fastp_trimmed/
 nano fastqc.sh
 
@@ -143,7 +143,7 @@ scp saryal4@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/saryal4/test2/02_fa
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
 
-```
+```bash
 for f in *.fastq.gz; do
   echo -ne "$f\t"
   zcat "$f" | awk 'NR%4==2{r++; b+=length($0)} END{printf "%d\t%d\t%.1f\n", r, b, b/r}'
@@ -179,17 +179,17 @@ For each sample, report R1 + R2.
 ### Commands
 
 Making directories for bwamem2
-```
+```bash
 mkdir 03_bwamem2
 cd 03_bwamem2
 ```
 Linking Reference and Trimmed files
-```
+```bash
 ln -s /lustre/isaac24/proj/UTK0505/test2/ref/* .
 ln -s /lustre/isaac24/proj/UTK0505/saryal4/test2/02_fastp/fastp_trimmed/*trimmed.fastq.gz .
 ```
 Making bash file to run the bwamem2
-```
+```bash
 nano bwamem2.sh
 
 for R1 in ../02_fastp/fastp_trimmed/*_R1.trimmed.fastq.gz
@@ -228,7 +228,7 @@ done
 bash bwamem2.sh
 ```
 Checking Stats to make sure tha mapping worked
-```
+```bash
 nano stats.sh
 
 for bamfile in *bam
@@ -246,7 +246,7 @@ done
 
 Creating MultiQC Report
 
-```
+```bash
 multiqc -n multiqc_postmapping .
 scp saryal4@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/saryal4/test2/03_bwamem2/multiqc_postmapping.html .
 
@@ -270,17 +270,17 @@ MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/saryal4/test2/03_bwa
 
 Comments 
 Making Directories
-```
+```bash
 mkdir 04_bcftools
 cd 04_bcftools
 ```
 Making one bam file for all four samples
-```
+```bash
 ls ../03_bwamem2/*bam > bam_list.txt
 ```
 Running the bcftools
 
-```
+```bash
 bcftools mpileup \
   -Ou \
   -q 5 \
@@ -296,7 +296,7 @@ bcftools call \
 ```
 
 Stats for bcftools 
-```
+```bash
 bcftools stats  test2.raw.vcf.gz  > test2.raw.stats.txt
 ```
 
@@ -329,7 +329,7 @@ bcftools stats test2_stringent_filter.vcf.gz > test2_stringent_filter.stats.txt
 ```
 
 Extracting SNP numbers from each files
-```
+```bash
 grep '^SN' test2.raw.stats.txt
 grep '^SN' test2_gentle_filter.stats.txt
 grep '^SN' test2_stringent_filter.stats.txt
@@ -354,7 +354,7 @@ bcftools stats report path and name for stringent filtering: `/lustre/isaac24/pr
 Link to the provided evaluate_snps_v4.py and truth_snps.vcf. Find the precision, recall and F1 for gently filtered and stringently filtered SNP sets.
 
 Making directories and linking files
-```
+```bash
 mkdir 05_truth_set
 cd 05_truth_set
 ln -s /lustre/isaac24/proj/UTK0505/test2/check/truth_snps.vcf 
@@ -372,14 +372,14 @@ python3 evaluate_snps_v4.py \
     --all-samples --tag strict --outdir gentle_filter_results
 ```
 For Stringent filtered Samples
-```
+```bash
 python3 evaluate_snps_v4.py \
     --truth truth_snps.vcf --calls ../04_bcftools/test2_stringent_filter.vcf.gz  \
     --all-samples --tag strict --outdir stringent_filter_results
 ```
 For Raw VCF files
 
-```
+```bash
 python3 evaluate_snps_v4.py \
     --truth truth_snps.vcf --calls ../04_bcftools/test2.raw.vcf.gz  \
     --all-samples --tag strict --outdir raw_results
