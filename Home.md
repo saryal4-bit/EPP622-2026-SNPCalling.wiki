@@ -328,17 +328,24 @@ bcftools stats test2_gentle_filter.vcf.gz > test2_gentle_filter.stats.txt
 bcftools stats test2_stringent_filter.vcf.gz > test2_stringent_filter.stats.txt
 ```
 
+Extracting SNP numbers from each files
+```
+grep '^SN' test2.raw.stats.txt
+grep '^SN' test2_gentle_filter.stats.txt
+grep '^SN' test2_stringent_filter.stats.txt
+```
+
 ### Results
 
-bcftools stats report path and name for gentle filtering: `_______`
+bcftools stats report path and name for gentle filtering: `/lustre/isaac24/proj/UTK0505/saryal4/test2/04_bcftools/test2_gentle_filter.stats.txt`
 
-bcftools stats report path and name: for stringent filtering: `_______`
+bcftools stats report path and name for stringent filtering: `/lustre/isaac24/proj/UTK0505/saryal4/test2/04_bcftools/test2_stringent_filter.stats.txt`
 
 | VCF | number of SNPs |
 | --- | --- |
-| raw | \- |
-| gentle | \- |
-| stringent | \- |
+| raw | \- 4920|
+| gentle | \- 4869|
+| stringent | \- 4774|
 
 ## Step 6: Evaluation Against the Truth Set
 
