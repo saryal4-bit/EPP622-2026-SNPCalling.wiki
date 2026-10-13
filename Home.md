@@ -1,20 +1,14 @@
-# Lab Notebook Wiki — Template
-
-**Instructions:** Copy each the template to your own github wiki. You are welcome to break into multiple pages if that makes it easier for you, just keep all the sections.
-
-**Every command must be copy-pasteable and complete.** Not `ran fastp on the samples`. The actual command, with the actual arguments, in a formatted code block.
-
-**Each command needs a comment.** What are you running and why? No need to be too long, but something like "Running FastQC to check the quality of the reads."
+# Lab Notebook Wiki — SNP Calling 
 
 Your Name: - Somnath Aryal
 
-Server: -
+Server: - saryal4@sphinx.ag.utk.edu
 
-Repository URL: -
+Repository URL: - https://github.com/saryal4-bit/EPP622-2026-SNPCalling
 
 ## Setup
 
-Create directory and symbolically link provided files.
+Creating directories and symbolically linking reads and reference files.
 
 ```bash
 mkdir test2
@@ -24,12 +18,16 @@ cd reads
 ln -s /lustre/isaac24/proj/UTK0505/test2/reads/*fastq.gz /lustre/isaac24/proj/UTK0505/saryal4/test2/reads
 ln -s /lustre/isaac24/proj/UTK0505/test2/ref/* /lustre/isaac24/proj/UTK0505/saryal4/test2/ref
 ```
+Setting up Conda Environment (which was done previously)
+
+```bash
+conda create --name snps bioconda::fastqc bioconda::multiqc bioconda::bwa-mem2 bioconda::fastp bioconda::samtools bioconda::bcftools
+```
 
 ## Step 1: Quality Control (FastQC + MultiQC)
 
 ### Commands
 
-Comments 
 Setting up directory and environment for FastQC
 ```bash
 conda activate snps
