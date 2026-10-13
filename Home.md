@@ -4,7 +4,7 @@ Your Name: - Somnath Aryal
 
 Server: - saryal4@sphinx.ag.utk.edu
 
-Repository URL: - https://github.com/saryal4-bit/EPP622-2026-SNPCalling
+Repository URL: -https://github.com/saryal4-bit/EPP622-2026-SNPCalling/wiki
 
 ## Setup
 
