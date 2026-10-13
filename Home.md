@@ -61,14 +61,6 @@ done | column -t
 
 This gives the total reads, then the total bases, then the average read length for each file.
 
-../reads/Sample_A_R1.fastq.gz  804650  120697500  150.0
-../reads/Sample_A_R2.fastq.gz  804650  120697500  150.0
-../reads/Sample_B_R1.fastq.gz  160930  24139500   150.0
-../reads/Sample_B_R2.fastq.gz  160930  24139500   150.0
-../reads/Sample_C_R1.fastq.gz  804650  120697500  150.0
-../reads/Sample_C_R2.fastq.gz  804650  120697500  150.0
-../reads/Sample_D_R1.fastq.gz  804650  120697500  150.0
-../reads/Sample_D_R2.fastq.gz  804650  120697500  150.0
 
 ### Results
 
@@ -79,20 +71,14 @@ For each sample, report R1 + R2.
 
 | Sample | Total reads | Total bases | Quality issues? |
 | --- | --- | --- | --- |
-| A | \1609300| \241395000 | \Problem Free|
-| B | \321860| \48279000 | \Low Coverage|
-| C | \1609300| \241395000| \Adapter and PolyG issues|
-| D | \1609300| \241395000| \Low Quality |
+| A | 1609300| 241395000 | Problem Free|
+| B | 321860| 48279000 | Low Coverage|
+| C | 1609300| 241395000| Adapter and PolyG issues|
+| D | 1609300| 241395000| Low Quality |
 
 ## Step 2: Read Trimming and Filtering (fastp)
 
-WARNING: Because these reads are simulated, fastp fails to identify that they need poly-G tail trimming. Turn that on with a flag.
-
-ADVICE: Its easier to compare the reads pre and post trimming if you run multiqc on the results of fastqc of the trimmed files (and do not use the .json files from fastp).
-
 ### Commands
-
-Comments 
 Making directories
 ```bash
 mkdir 02_fastp
@@ -139,7 +125,7 @@ multiqc -n multiqc_posttrimming .
 scp saryal4@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/saryal4/test2/02_fastp/fastp_trimmed/multiqc_posttrimming.html .
 ```
 
-MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
+MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers, i used this:
 
 ```bash
 for f in *.fastq.gz; do
@@ -150,14 +136,6 @@ done | column -t
 
 This gives the total reads, then the total bases, then the average read length for each file.
 
-Sample_A_R1.trimmed.fastq.gz  804650  120685966  150.0
-Sample_A_R2.trimmed.fastq.gz  804650  120685945  150.0
-Sample_B_R1.trimmed.fastq.gz  160930  24138101   150.0
-Sample_B_R2.trimmed.fastq.gz  160930  24138092   150.0
-Sample_C_R1.trimmed.fastq.gz  788629  99262858   125.9
-Sample_C_R2.trimmed.fastq.gz  788629  99240549   125.8
-Sample_D_R1.trimmed.fastq.gz  804650  120667096  150.0
-Sample_D_R2.trimmed.fastq.gz  804650  120667024  150.0
 
 ### Results
 
@@ -167,10 +145,10 @@ For each sample, report R1 + R2.
 
 | Sample | Reads before | Reads after | Mean length before | Mean length after |
 | --- | --- | --- | --- | --- |
-| A | \1609300| \1609300 | \150 | \150 |
-| B | \321860| \321860| \150| \150|
-| C | \1609300 | \1577258| \150 | \125.85|
-| D | \1609300| \1609300 \150| \150|
+| A | 1609300| 1609300 | 150 | 150 |
+| B | 321860| 321860| 150| 150|
+| C | 1609300 | 1577258| 150 | 125.85|
+| D | 1609300| 1609300 | 150| 150|
 
 ## Step 3: Alignment (bwa-mem2 + samtools)
 
@@ -247,7 +225,6 @@ Creating MultiQC Report
 ```bash
 multiqc -n multiqc_postmapping .
 scp saryal4@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/saryal4/test2/03_bwamem2/multiqc_postmapping.html .
-
 ```
 
 
@@ -257,10 +234,10 @@ MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/saryal4/test2/03_bwa
 
 | Sample | % mapped | % properly paired | Mean depth |
 | --- | --- | --- | --- |
-| A | \100| \100| \20.0x|
-| B | \100| \100| \4.0x|
-| C | \100| \100| \16.4x|
-| D | \100| \100| \19.1x|
+| A | 100| 100| 20.0x|
+| B | 100| 100| 4.0x|
+| C | 100| 100| 16.4x|
+| D | 100| 100| 19.1x|
 
 ## Step 4: Variant Calling (bcftools mpileup + call)
 
@@ -306,7 +283,7 @@ bcftools stats report path and name: `/lustre/isaac24/proj/UTK0505/saryal4/test2
 
 ### Commands
 
-I am going to try a gentle filtering and more stingent filtering. (WARNING: These are different filters than what we have seen in class.)
+I am going to try a gentle filtering and more stingent filtering. 
 
 Gentle: exclude variants with a QUAL less than 20 or less than 5 total read depth across all samples.
 
@@ -341,15 +318,15 @@ bcftools stats report path and name for stringent filtering: `/lustre/isaac24/pr
 
 | VCF | number of SNPs |
 | --- | --- |
-| raw | \4920|
-| gentle | \4869|
-| stringent | \4774|
+| raw | 4920|
+| gentle | 4869|
+| stringent | 4774|
 
 ## Step 6: Evaluation Against the Truth Set
 
 ### Commands
 
-Link to the provided evaluate_snps_v4.py and truth_snps.vcf. Find the precision, recall and F1 for gently filtered and stringently filtered SNP sets.
+Linked to the provided evaluate_snps_v4.py and truth_snps.vcf. To find the precision, recall and F1 for gently filtered and stringently filtered SNP sets following steps were performed:
 
 Making directories and linking files
 ```bash
@@ -361,8 +338,6 @@ mkdir gentle_filter_results
 mkdir stringent_filter_results
 mkdir raw_results
 ```
-
-Example of how to run evaluate_snps_v4.py:
 For Gently Filtered Samples
 ```bash
 python3 evaluate_snps_v4.py \
@@ -376,7 +351,6 @@ python3 evaluate_snps_v4.py \
     --all-samples --tag strict --outdir stringent_filter_results
 ```
 For Raw VCF files
-
 ```bash
 python3 evaluate_snps_v4.py \
     --truth truth_snps.vcf --calls ../04_bcftools/test2.raw.vcf.gz  \
@@ -385,10 +359,10 @@ python3 evaluate_snps_v4.py \
 
 ## Directory structure
 
-From `this folder` that holds all my analysis, here is the directory structure (paste the output of: `tree .`):
+From `test2` directory that holds all my analysis, here is the directory structure:
 
 ```
-#output of tree command:
+
 /lustre/isaac24/proj/UTK0505/saryal4/test2$ tree
 .
 ├── 01_fastqc
@@ -636,18 +610,18 @@ From `this folder` that holds all my analysis, here is the directory structure (
 
 | Sample | Filter | TP | FP | FN | Precision | Recall | F1 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| A | raw | \4875| \0| \125| \1.000 | \0.975| \0.9873|
-| A | gentle | \4864| \0| \136 | \1.00 | \0.9728| \0.9862|
-| A | strict | \4772| \0| \228| \1| \0.9544| \0.9516|
-| B | raw | \4422| \23| \578| \0.9948| \0.8844| \0.9364 |
-| B | gentle | \4419| \0| \581 | \1.00| \0.8838| \0.9383 |
-| B | strict | \4347| \0| \653| \1| \0.8694| \0.9301|
-| C | raw | \4871| \2| \129| \0.9996| \0.9742| \0.9867|
-| C | gentle | \4865 | \0 | \135 | \1.00 | \0.9730 | \0.9863 |
-| C | strict | \4772 | \0| \228 | \1 | \0.9544 | \0.9767 |
-| D | raw | \4859| \15| \141| \0.9969 | \0.9718 | \0.9842 |
-| D | gentle | \4851| \1 | \149 | \0.9998 | \0.9702| \0.9848|
-| D | strict | \4761| \0 | \239| \1 | \0.9522| \0.9755|
+| A | raw | 4875| 0| 125| 1.000 | 0.975| 0.9873|
+| A | gentle | 4864| 0| 136 | 1.00 | 0.9728| 0.9862|
+| A | strict | 4772| 0| 228| 1| 0.9544| 0.9516|
+| B | raw | 4422| 23| 578| 0.9948| 0.8844| 0.9364 |
+| B | gentle | 4419| 0| 581 | 1.00| 0.8838| 0.9383 |
+| B | strict | 4347| 0| 653| 1| 0.8694| 0.9301|
+| C | raw | 4871| 2| 129| 0.9996| 0.9742| 0.9867|
+| C | gentle | 4865 | 0 | 135 | 1.00 | 0.9730 | 0.9863 |
+| C | strict | 4772 | 0| 228 | 1 | 0.9544 | 0.9767 |
+| D | raw |4859| 15| 141| 0.9969 | 0.9718 | 0.9842 |
+| D | gentle | 4851| 1 | 149 | 0.9998 | 0.9702| 0.9848|
+| D | strict | 4761| 0 | 239| 1 | 0.9522| 0.9755|
 
 ## Assignment Analysis - Questions to answer
 
