@@ -645,9 +645,9 @@ Drawbacks of filtering: Filtering may increase the number of false neagative SNP
 
 FALSE NEGATIVE 1
 Details:
-Sample: A
-Chromosome: NC_001136.10
-Location: 534,644
+* Sample: A
+* Chromosome: NC_001136.10
+* Location: 534,644
 
 <img width="1081" height="826" alt="False Negative Sample A" src="https://github.com/user-attachments/assets/902ce6cd-7a0c-4412-bbf9-80561c4228f7" />
 
@@ -657,9 +657,9 @@ Location:
 Cause of FN: 
 
 FALSE NEGATIVE 2:
-Sample: D
-Chromosome: NC_001133.9
-Location:160,949
+* Sample: D
+* Chromosome: NC_001133.9
+* Location:160,949
 
 <img width="1462" height="768" alt="Sample D false negative " src="https://github.com/user-attachments/assets/63f73376-7f4b-494e-8ea6-8940b90376cb" />
 
@@ -669,9 +669,9 @@ Location:
 Cause of FN: The cause of this False Negative is lack of alternate allelle in the reads from sample D. All the reads shown in the picture have G at that location, and none of them have A (which is alternate allele). Hence, the pipeline was unable to call SNP in this location. But, if we see in Sample C row, 3 of the reads have alternate alllele. 
 
 FALSE POSITIVE 1: 
-Sample: B
-Chromosome: NC_001143.9
-Location: 407,802
+* Sample: B
+* Chromosome: NC_001143.9
+* Location: 407,802
 
 <img width="1470" height="775" alt="false positve sample B" src="https://github.com/user-attachments/assets/7dc8ee5b-1ef1-4fe3-9a65-1b559faa400d" />
 
@@ -682,9 +682,9 @@ Cause of FP: This might be due to the low coverage of Sample B reads. There is o
 
 
 FASLE POSITIVE 2:
-Sample: C
-Chromosome:NC_001140.6
-Location:213,873
+* Sample: C
+* Chromosome:NC_001140.6
+* Location:213,873
 
 <img width="1470" height="799" alt="false postive sample C" src="https://github.com/user-attachments/assets/1fedaeef-0b77-41b4-88a0-d9b79c0d6cc7" />
 
