@@ -643,7 +643,55 @@ Drawbacks of filtering: Filtering may increase the number of false neagative SNP
 
 > Pick **two false negatives** and **two false positives**, from any sample. For each, tell me the sample, tell me the chromosome and coordinate location, put in a screenshot of IGV or JBrowse, and explain the specific cause of the FN or FP call.
 
+FALSE NEGATIVE 1
+Details:
+Sample: A
+Chromosome: NC_001136.10
+Location: 534,644
 
+<img width="1081" height="826" alt="False Negative Sample A" src="https://github.com/user-attachments/assets/902ce6cd-7a0c-4412-bbf9-80561c4228f7" />
+
+Location:
+<img width="696" height="31" alt="false negative from Sample A location" src="https://github.com/user-attachments/assets/27822327-0083-46e6-9d27-982c166403cc" />
+
+Cause of FN: 
+
+FALSE NEGATIVE 2:
+Sample: D
+Chromosome: NC_001133.9
+Location:160,949
+
+<img width="1462" height="768" alt="Sample D false negative " src="https://github.com/user-attachments/assets/63f73376-7f4b-494e-8ea6-8940b90376cb" />
+
+Location:
+<img width="693" height="82" alt="False Negative location sample D" src="https://github.com/user-attachments/assets/05afc4a9-d6e4-4ff8-8730-da91e6d111f4" />
+
+Cause of FN: The cause of this False Negative is lack of alternate allelle in the reads from sample D. All the reads shown in the picture have G at that location, and none of them have A (which is alternate allele). Hence, the pipeline was unable to call SNP in this location. But, if we see in Sample C row, 3 of the reads have alternate alllele. 
+
+FALSE POSITIVE 1: 
+Sample: B
+Chromosome: NC_001143.9
+Location: 407,802
+
+<img width="1470" height="775" alt="false positve sample B" src="https://github.com/user-attachments/assets/7dc8ee5b-1ef1-4fe3-9a65-1b559faa400d" />
+
+Location:
+<img width="429" height="29" alt="fasle positive sample B location" src="https://github.com/user-attachments/assets/078bdc6e-1291-49aa-b985-6dbc7993b02f" />
+
+Cause of FP: This might be due to the low coverage of Sample B reads. There is only read in sample B row which is calling that false postive. But, in the same screentshot if we see the sample A, all reads match to the reference which is no SNPs in that position. In this position Sample B was called 0/1 with quality of 4.2 and depth of 1 which will be removed when we apply filter (either gentle or stringent).
+
+
+FASLE POSITIVE 2:
+Sample: C
+Chromosome:NC_001140.6
+Location:213,873
+
+<img width="1470" height="799" alt="false postive sample C" src="https://github.com/user-attachments/assets/1fedaeef-0b77-41b4-88a0-d9b79c0d6cc7" />
+
+Location:
+<img width="447" height="134" alt="fasle postive sample C location" src="https://github.com/user-attachments/assets/3717533c-8713-4de3-b503-ff6233ee242c" />
+
+Cause of FP: This might be due to the random sequencing error. I extracted this false positve from raw vcf file data. Since, there was no filter to remove low quality SNPs in the vcf file, pipelin called it as a SNP which when compared to truth set data is a false positive. This SNP have quality of only 4.6 and depth of 1, which means it would be discarded by both gentle and stringent filtering.
 
 ## AI Analysis - Pipeline Audit
 
