@@ -629,9 +629,17 @@ Minimum one paragraph each.
 
 > How did samples differ from each other in read count versus in read quality? Why does each matter for SNP calling?
 
+Sample A,C, and D had 1609300 reads before trimming and after trimming only sampple C had reads decresed to 1577258 reads. But, samples B had way less reads as it had 321860 reads before and after trimming. The total number of reads showed most impact on mapping depth in SNP calling pipepline as Sample B has on.y 4.0x depth whereas sample A had 20.0x, sample C had 16.4x and sample D had 19.1x depth. This means having more reads in sample would help to get more depth in mapping, which will help to increase the SNP discovery because it would differentiate between sequencing errors or true SNPs. This means that having less reads in sample B which lead to having less mapping depth may have missed true SNPs.
+
+Similarly, according to read quality, the FastQC followed by MultiQC report showed that sample A was problem-free, sample B has low coverage, sample C had adapter Contamination and poly-G issue, sample D had low-qualities. In sample C, after trimming for polyG and adapter, the number of reads were decreaseda as discussed before. If the reads are contaminated with adapter or poly-G, they may lead to false SNPs calling if they are not trimmed in quality control. Similarly, low coverage of sample B may have missed the true SNPs as discussed previously. Sample D had low qualities which decreases the confidence to say that identified SNPs are true or not.
+
+
 > What are the relative merits and drawbacks of filtering? Interpret the above chart in terms of the original quality issues, and how those yielded different outcomes. When is filtering a good idea vs when it is it a bad idea? Think specifically about false positives vs false negatives.
 
+
+
 > Pick **two false negatives** and **two false positives**, from any sample. For each, tell me the sample, tell me the chromosome and coordinate location, put in a screenshot of IGV or JBrowse, and explain the specific cause of the FN or FP call.
+
 
 ## AI Analysis - Pipeline Audit
 
