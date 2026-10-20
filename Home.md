@@ -637,20 +637,27 @@ Minimum one paragraph each.
 
 This is an evaluation of the pipeline you generated at the beginning of the learning module. Provide full sentences and thoughtful rationale.
 
-Model used:
+Model used: Claude Opus 5 (Anthropic) — top-tier model of the Claude lineup, optimized for long multi-step coding, research, and professional/scientific work
 
-Date generated:
+Date generated: 16 September 2026, 06:44 PM UTC (18:44 UTC) 
 
-Exact prompt:
+Exact prompt: Write a complete short-read Single Nucleotide Polymorphism (SNP) calling pipeline for a haploid fungal genome, starting from paired FASTQ file and ending at a filtered Variant Call Format (VCF). Give me detailed information regarding model used for the generation of code, also exact prompt that I am giving you and the date and time. Give the final file in .md format.
 
 Minimum one paragraph each.
 
 > Three things it got right.
 
+It did fastp for adapter and quality trimming. 
+It used bwa-mem2 for alignment with reference. 
+It used samstools to check quality of mapping. 
+
 > Three things you don't understand and would want to learn more about before using. Or do you understand all of it? If so be ready to answer questions about it.
 
 > How specifically would you assess the results of this pipeline for accuracy?
 
+
 > What did the labs teach you that turned out to matter for evaluating the AI-generated code?
 
+
 > What is the value of learning about a computational genomics task before using AI for it — or is there none?
+So, when i learned about each steps, I was much confident about my codes as compared to AI generated codes. AI generated codes always feel like more complicated ones, and I wont be too confident. When you learn about each steps berorehand, we can assess if AI generated codes are actually doing the steps according to out sample type and condition rather than just generalizing the things. 
