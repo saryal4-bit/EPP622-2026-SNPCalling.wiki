@@ -637,9 +637,16 @@ Similarly, according to read quality, the FastQC followed by MultiQC report show
 
 > What are the relative merits and drawbacks of filtering? Interpret the above chart in terms of the original quality issues, and how those yielded different outcomes. When is filtering a good idea vs when it is it a bad idea? Think specifically about false positives vs false negatives.
 
-Merits of filtering: One of the most important merit of filtering is to remove the low confidence SNPs to avoid fasle positives due to issues like low read quality, low coverage etc
+Merits of filtering: One of the most important merit of filtering is to remove the low confidence SNPs to avoid false positives due to issues like low read quality, low coverage etc
 Drawbacks of filtering: Filtering may increase the number of false neagative SNPs which might lead to miss the important SNPs that we are looking for. 
 
+In the above chart, sample B has 23 false positives, sample C had 2 false positives and sample D had 15 false positives in raw files. But, when we did the gentle filtering the false positive was decreased to 0 for sample B, 0 for sample C and 1 for sample D. Similarly, stringent filtering removed all false positives from both samples. This means the filtering would decrease the number of false positives which can be interpreted in a way that filtering is important to avoid calling a SNPs when there is no SNP. 
+
+But as we discussed above, every filter might be able to remove the true SNPs as well. As seen in the above chart, false negatives were increased from 125 to 136 and 228 with gentle and stringent filtering of sample A. That means filtering might also increase the chance of wrongly classifying a true SNPs as negative for SNPs. 
+
+Filtering outcome were also depended on the sample's reads and quality. As we can see, that with the gentle filtering the F1 value of sample B was increased from 0.9364 to 0.9383. This may be due to the fact that sample B had less coverage. Similarly F1 value of sample D was slightly increased from gentle filtering from 0.9842 to 0.9848. This because fo the fact that sample D had low quality issues which lead to removal of false positive which were due to low quality errors in the read. But in case of sample C, it's raw call was almost similar to that of sample A, this might be due to removal of polyG and adapter contamination at FastP level. But, the stringent filtering lost true SNPs in almost all cases. 
+
+Hence, to conclude, filtering is an important part of this pipelin whereas we have to be carful to use them. We can use filter in those situation where false positive are costly and the sample contains low-confident SNPs calls. Similarly, we can avoid using filter when our goal is to find each and every SNPs in the samples or the reads are high quality ones. Hence, the filtering should be used according to our goal of the experiment or research and the nature of reads. 
 
 > Pick **two false negatives** and **two false positives**, from any sample. For each, tell me the sample, tell me the chromosome and coordinate location, put in a screenshot of IGV or JBrowse, and explain the specific cause of the FN or FP call.
 
@@ -654,7 +661,7 @@ Details:
 Location:
 <img width="696" height="31" alt="false negative from Sample A location" src="https://github.com/user-attachments/assets/27822327-0083-46e6-9d27-982c166403cc" />
 
-Cause of FN: 
+Cause of FN: In this case, only 7 reads show the alternate allele out of 19 reads which is less than 50%. This may be the reason that the pipeline could not detect it and showed as having no SNPs. 
 
 FALSE NEGATIVE 2:
 * Sample: D
