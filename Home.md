@@ -34,7 +34,7 @@ conda activate snps
 mkdir 01_fastqc
 cd 01_fastqc/
 ```
-Runnning Loop to check the quality of reads using FastQC.
+Running Loop to check the quality of reads using FastQC.
 ```bash
 for file in ../reads/*fastq.gz
 do
@@ -42,7 +42,7 @@ do
 done
 ```
 
-Using MultiQC to complile the FastQC results and using secure copy to send it to my computer.
+Using MultiQC to compile the FastQC results and using secure copy to send it to my computer.
 ```bash
 multiqc -n multiqc_pretrimming . 
 
@@ -203,7 +203,7 @@ done
 
 bash bwamem2.sh
 ```
-Checking Stats to make sure tha mapping worked
+Checking Stats to make sure the mapping worked
 ```bash
 nano stats.sh
 
@@ -283,7 +283,7 @@ bcftools stats report path and name: `/lustre/isaac24/proj/UTK0505/saryal4/test2
 
 ### Commands
 
-I am going to try a gentle filtering and more stingent filtering. 
+I am going to try a gentle filtering and more stringent filtering. 
 
 Gentle: exclude variants with a QUAL less than 20 or less than 5 total read depth across all samples.
 
@@ -629,24 +629,24 @@ Minimum one paragraph each.
 
 > How did samples differ from each other in read count versus in read quality? Why does each matter for SNP calling?
 
-Sample A,C, and D had 1609300 reads before trimming and after trimming only sampple C had reads decresed to 1577258 reads. But, samples B had way less reads as it had 321860 reads before and after trimming. The total number of reads showed most impact on mapping depth in SNP calling pipepline as Sample B has on.y 4.0x depth whereas sample A had 20.0x, sample C had 16.4x and sample D had 19.1x depth. This means having more reads in sample would help to get more depth in mapping, which will help to increase the SNP discovery because it would differentiate between sequencing errors or true SNPs. This means that having less reads in sample B which lead to having less mapping depth may have missed true SNPs.
+Sample A,C, and D had 1609300 reads before trimming and after trimming only sample C had reads decreased to 1577258 reads. But, samples B had way less reads as it had 321860 reads before and after trimming. The total number of reads showed most impact on mapping depth in SNP calling pipeline as Sample B has only 4.0x depth whereas sample A had 20.0x, sample C had 16.4x and sample D had 19.1x depth. This means having more reads in sample would help to get more depth in mapping, which will help to increase the SNP discovery because it would differentiate between sequencing errors or true SNPs. This means that having less reads in sample B which lead to having less mapping depth may have missed true SNPs.
 
-Similarly, according to read quality, the FastQC followed by MultiQC report showed that sample A was problem-free, sample B has low coverage, sample C had adapter Contamination and poly-G issue, sample D had low-qualities. In sample C, after trimming for polyG and adapter, the number of reads were decreaseda as discussed before. If the reads are contaminated with adapter or poly-G, they may lead to false SNPs calling if they are not trimmed in quality control. Similarly, low coverage of sample B may have missed the true SNPs as discussed previously. Sample D had low qualities which decreases the confidence to say that identified SNPs are true or not.
+Similarly, according to read quality, the FastQC followed by MultiQC report showed that sample A was problem-free, sample B has low coverage, sample C had adapter Contamination and poly-G issue, sample D had low-qualities. In sample C, after trimming for polyG and adapter, the number of reads were decreased as discussed before. If the reads are contaminated with adapter or poly-G, they may lead to false SNPs calling if they are not trimmed in quality control. Similarly, low coverage of sample B may have missed the true SNPs as discussed previously. Sample D had low qualities which decreases the confidence to say that identified SNPs are true or not.
 
 
 
 > What are the relative merits and drawbacks of filtering? Interpret the above chart in terms of the original quality issues, and how those yielded different outcomes. When is filtering a good idea vs when it is it a bad idea? Think specifically about false positives vs false negatives.
 
 Merits of filtering: One of the most important merit of filtering is to remove the low confidence SNPs to avoid false positives due to issues like low read quality, low coverage etc
-Drawbacks of filtering: Filtering may increase the number of false neagative SNPs which might lead to miss the important SNPs that we are looking for. 
+Drawbacks of filtering: Filtering may increase the number of false negative SNPs which might lead to miss the important SNPs that we are looking for. 
 
 In the above chart, sample B has 23 false positives, sample C had 2 false positives and sample D had 15 false positives in raw files. But, when we did the gentle filtering the false positive was decreased to 0 for sample B, 0 for sample C and 1 for sample D. Similarly, stringent filtering removed all false positives from both samples. This means the filtering would decrease the number of false positives which can be interpreted in a way that filtering is important to avoid calling a SNPs when there is no SNP. 
 
 But as we discussed above, every filter might be able to remove the true SNPs as well. As seen in the above chart, false negatives were increased from 125 to 136 and 228 with gentle and stringent filtering of sample A. That means filtering might also increase the chance of wrongly classifying a true SNPs as negative for SNPs. 
 
-Filtering outcome were also depended on the sample's reads and quality. As we can see, that with the gentle filtering the F1 value of sample B was increased from 0.9364 to 0.9383. This may be due to the fact that sample B had less coverage. Similarly F1 value of sample D was slightly increased from gentle filtering from 0.9842 to 0.9848. This because fo the fact that sample D had low quality issues which lead to removal of false positive which were due to low quality errors in the read. But in case of sample C, it's raw call was almost similar to that of sample A, this might be due to removal of polyG and adapter contamination at FastP level. But, the stringent filtering lost true SNPs in almost all cases. 
+Filtering outcome were also depended on the sample's reads and quality. As we can see, that with the gentle filtering the F1 value of sample B was increased from 0.9364 to 0.9383. This may be due to the fact that sample B had less coverage. Similarly F1 value of sample D was slightly increased from gentle filtering from 0.9842 to 0.9848. This because of the fact that sample D had low quality issues which lead to removal of false positive which were due to low quality errors in the read. But in case of sample C, it's raw call was almost similar to that of sample A, this might be due to removal of polyG and adapter contamination at FastP level. But, the stringent filtering lost true SNPs in almost all cases. 
 
-Hence, to conclude, filtering is an important part of this pipelin whereas we have to be carful to use them. We can use filter in those situation where false positive are costly and the sample contains low-confident SNPs calls. Similarly, we can avoid using filter when our goal is to find each and every SNPs in the samples or the reads are high quality ones. Hence, the filtering should be used according to our goal of the experiment or research and the nature of reads. 
+Hence, to conclude, filtering is an important part of this pipeline whereas we have to be careful to use them. We can use filter in those situation where false positive are costly and the sample contains low-confident SNPs calls. Similarly, we can avoid using filter when our goal is to find each and every SNPs in the samples or the reads are high quality ones. Hence, the filtering should be used according to our goal of the experiment or research and the nature of reads. 
 
 > Pick **two false negatives** and **two false positives**, from any sample. For each, tell me the sample, tell me the chromosome and coordinate location, put in a screenshot of IGV or JBrowse, and explain the specific cause of the FN or FP call.
 
@@ -673,7 +673,7 @@ FALSE NEGATIVE 2:
 Location:
 <img width="693" height="82" alt="False Negative location sample D" src="https://github.com/user-attachments/assets/05afc4a9-d6e4-4ff8-8730-da91e6d111f4" />
 
-Cause of FN: The cause of this False Negative is lack of alternate allelle in the reads from sample D. All the reads shown in the picture have G at that location, and none of them have A (which is alternate allele). Hence, the pipeline was unable to call SNP in this location. But, if we see in Sample C row, 3 of the reads have alternate alllele. 
+Cause of FN: The cause of this False Negative is lack of alternate allele in the reads from sample D. All the reads shown in the picture have G at that location, and none of them have A (which is alternate allele). Hence, the pipeline was unable to call SNP in this location. But, if we see in Sample C row, 3 of the reads have alternate allele. 
 
 FALSE POSITIVE 1: 
 * Sample: B
@@ -685,10 +685,10 @@ FALSE POSITIVE 1:
 Location:
 <img width="429" height="29" alt="fasle positive sample B location" src="https://github.com/user-attachments/assets/078bdc6e-1291-49aa-b985-6dbc7993b02f" />
 
-Cause of FP: This might be due to the low coverage of Sample B reads. There is only read in sample B row which is calling that false postive. But, in the same screentshot if we see the sample A, all reads match to the reference which is no SNPs in that position. In this position Sample B was called 0/1 with quality of 4.2 and depth of 1 which will be removed when we apply filter (either gentle or stringent).
+Cause of FP: This might be due to the low coverage of Sample B reads. There is only read in sample B row which is calling that false positive. But, in the same screenshot if we see the sample A, all reads match to the reference which is no SNPs in that position. In this position Sample B was called 0/1 with quality of 4.2 and depth of 1 which will be removed when we apply filter (either gentle or stringent).
 
 
-FASLE POSITIVE 2:
+FALSE POSITIVE 2:
 * Sample: C
 * Chromosome:NC_001140.6
 * Location:213,873
@@ -698,7 +698,7 @@ FASLE POSITIVE 2:
 Location:
 <img width="447" height="134" alt="fasle postive sample C location" src="https://github.com/user-attachments/assets/3717533c-8713-4de3-b503-ff6233ee242c" />
 
-Cause of FP: This might be due to the random sequencing error. I extracted this false positve from raw vcf file data. Since, there was no filter to remove low quality SNPs in the vcf file, pipelin called it as a SNP which when compared to truth set data is a false positive. This SNP have quality of only 4.6 and depth of 1, which means it would be discarded by both gentle and stringent filtering.
+Cause of FP: This might be due to the random sequencing error. I extracted this false positive from raw vcf file data. Since, there was no filter to remove low quality SNPs in the vcf file, pipeline called it as a SNP which when compared to truth set data is a false positive. This SNP have quality of only 4.6 and depth of 1, which means it would be discarded by both gentle and stringent filtering.
 
 ## AI Analysis - Pipeline Audit
 
@@ -715,29 +715,29 @@ Minimum one paragraph each.
 > Three things it got right.
 
 * In the AI pipeline, the reads were checked for quality, polyG, adapter contamination, and quality score using FastP which we also did in this lab. 
-* Another point it got right was using bwa-mem2 for alignemnt of reads with reference which was similar to our pipeline. 
-* After the mapping, it also used samstools to check the quality of mapping using stats, flagstat and coverage. 
+* Another point it got right was using bwa-mem2 for alignment of reads with reference which was similar to our pipeline. 
+* After the mapping, it also used samtools to check the quality of mapping using stats, flagstat and coverage. 
 
-One of the most important things that I liked apart from the tools was it's organization of the reads, results and directories.
+One of the most important things that I liked apart from the tools was its organization of the reads, results and directories.
 
 > Three things you don't understand and would want to learn more about before using. Or do you understand all of it? If so be ready to answer questions about it.
 
-* I would like to learn more about the steps that it suggested to do after Fastp as Kraken2/Fast screen to do the screening of conatamination. I am interested to learn how to remove conatmination if there are any without removing our reads which are really important.
+* I would like to learn more about the steps that it suggested to do after Fastp as Kraken2/Fast screen to do the screening of contamination. I am interested to learn how to remove conatmination if there are any without removing our reads which are really important.
 
-* Another step that i didnot understand was using gatk for duplicate marking after alignment to reference genome using bwa-mem2. I am interested to learn what are the duplicated in alignment and what would happen if we don't remove them? Also, how these tool removes them.
+* Another step that i did not understand was using gatk for duplicate marking after alignment to reference genome using bwa-mem2. I am interested to learn what are the duplicated in alignment and what would happen if we don't remove them? Also, how these tool removes them.
 
-* Most important thing that I want to learn is difference between using gatk and bcftools mpileup fro the purpose of variant calling. In th AI version, it used gatk for variant callling along with few other steps before reaching to bcf filters which we also performed. 
+* Most important thing that I want to learn is difference between using gatk and bcftools mpileup for the purpose of variant calling. In th AI version, it used gatk for variant calling along with few other steps before reaching to bcf filters which we also performed. 
 
 > How specifically would you assess the results of this pipeline for accuracy?
 
-To assess the results of this pipeline for accuracy, I will run the whole pipline as we did in this project separately. After getting the SNPs, I will used the truth set for calculating the False Positives (FP), False Neagatives (FN), precision, accuracy, F1 and recall. These stats would help me to assess if the AI version pipeline is better in calling the true SNPs or not. 
+To assess the results of this pipeline for accuracy, I will run the whole pipeline as we did in this project separately. After getting the SNPs, I will used the truth set for calculating the False Positives (FP), False Negatives (FN), precision, accuracy, F1 and recall. These stats would help me to assess if the AI version pipeline is better in calling the true SNPs or not. 
 
 
 > What did the labs teach you that turned out to matter for evaluating the AI-generated code?
 
 The work that we did in lab showed that read depth, quality, and filtering have great impact in SNP calling in different ways. For example, the bad quality of reads will lead to less or low confident SNP calls which may or maynot be able to get fixed by filtering as in sample B having low coverage and sample D having low quality reads. Also, in this lab what i learned is each step should be based on the what type of sample you have. As sample C had polyG issues, we had to include the polyG trimming option in FastP codes. This has significantly taught me that, each command or filter or tools that we use should be checked for options and appropriate option according the input should be chosen. Along with that, we need to decide the filtering technique based on our goal and sample nature. We shouldnot use all default values in all cases. 
-Hence, this knowledge will help me to check what each tools are doing in AI pipeline. I can also check the threshold and techniques that AI is keeping in code which might be the generalized version. We may need specific requirement for different cases. So, i would check each tools and flags that AI pipeline is using and try to find out th optimum way for my samples. 
+Hence, this knowledge will help me to check what each tools are doing in AI pipeline. I can also check the threshold and techniques that AI is keeping in code which might be the generalized version. We may need specific requirement for different cases. So, i would check each tools and flags that AI pipeline is using and try to find out the optimal way for my samples. 
 
 > What is the value of learning about a computational genomics task before using AI for it — or is there none?
 
-So, when i learned about each steps, I was much confident about my codes as compared to AI generated codes. AI generated codes always feel like more complicated ones, and I wont be too confident. When you learn about each steps beforehand, we can assess if AI generated codes are actually doing the steps according to out sample type and condition rather than just generalizing the things. Similarly, doing the each steps separately like in this lab would help to find the mistakes after each steps as we do multiQC in almost all steps or we check that stats. This was missing in the AI's version which was prepared to run at once. Hence, doing each steps turn by turn, I would be able to things much faster and in efficient way. 
+So, when i learned about each steps, I was much confident about my codes as compared to AI generated codes. AI generated codes always feel like more complicated ones, and I won't be too confident. When you learn about each steps beforehand, we can assess if AI generated codes are actually doing the steps according to our sample type and condition rather than just generalizing the things. Similarly, doing the each step separately like in this lab would help to find the mistakes after each steps as we do multiQC in almost all steps or we check that stats. This was missing in the AI's version which was prepared to run at once. Hence, doing each steps turn by turn, I would be able to do things much faster and in efficient way. 
