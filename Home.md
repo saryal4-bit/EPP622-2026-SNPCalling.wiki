@@ -714,17 +714,29 @@ Minimum one paragraph each.
 
 > Three things it got right.
 
-It did fastp for adapter and quality trimming. 
-It used bwa-mem2 for alignment with reference. 
-It used samstools to check quality of mapping. 
+* In the AI pipeline, the reads were checked for quality, polyG, adapter contamination, and quality score using FastP which we also did in this lab. 
+* Another point it got right was using bwa-mem2 for alignemnt of reads with reference which was similar to our pipeline. 
+* After the mapping, it also used samstools to check the quality of mapping using stats, flagstat and coverage. 
+
+One of the most important things that I liked apart from the tools was it's organization of the reads, results and directories.
 
 > Three things you don't understand and would want to learn more about before using. Or do you understand all of it? If so be ready to answer questions about it.
 
+* I would like to learn more about the steps that it suggested to do after Fastp as Kraken2/Fast screen to do the screening of conatamination. I am interested to learn how to remove conatmination if there are any without removing our reads which are really important.
+
+* Another step that i didnot understand was using gatk for duplicate marking after alignment to reference genome using bwa-mem2. I am interested to learn what are the duplicated in alignment and what would happen if we don't remove them? Also, how these tool removes them.
+
+* Most important thing that I want to learn is difference between using gatk and bcftools mpileup fro the purpose of variant calling. In th AI version, it used gatk for variant callling along with few other steps before reaching to bcf filters which we also performed. 
+
 > How specifically would you assess the results of this pipeline for accuracy?
+
+To assess the results of this pipeline for accuracy, I will run the whole pipline as we did in this project separately. After getting the SNPs, I will used the truth set for calculating the False Positives (FP), False Neagatives (FN), precision, accuracy, F1 and recall. These stats would help me to assess if the AI version pipeline is better in calling the true SNPs or not. 
 
 
 > What did the labs teach you that turned out to matter for evaluating the AI-generated code?
 
+The work that we did in lab showed that read depth, quality, and filtering have great impact in SNP calling in different ways. For example, the bad quality of reads will lead to less or low confident SNP calls which may or maynot be able to get fixed by filtering as in sample B having low coverage and sample D having low quality reads. Also, in this lab what i learned is each step should be based on the what type of sample you have. As sample C had polyG issues, we had to include the polyG trimming option in FastP codes. This has significantly taught me that, each command or filter or tools that we use should be checked for options and appropriate option according the input should be chosen. Along with that, we need to decide the filtering technique based on our goal and sample nature. We shouldnot use all default values in all cases. 
+Hence, this knowledge will help me to check what each tools are doing in AI pipeline. I can also check the threshold and techniques that AI is keeping in code which might be the generalized version. We may need specific requirement for different cases. So, i would check each tools and flags that AI pipeline is using and try to find out th optimum way for my samples. 
 
 > What is the value of learning about a computational genomics task before using AI for it — or is there none?
-So, when i learned about each steps, I was much confident about my codes as compared to AI generated codes. AI generated codes always feel like more complicated ones, and I wont be too confident. When you learn about each steps berorehand, we can assess if AI generated codes are actually doing the steps according to out sample type and condition rather than just generalizing the things. 
+So, when i learned about each steps, I was much confident about my codes as compared to AI generated codes. AI generated codes always feel like more complicated ones, and I wont be too confident. When you learn about each steps beforehand, we can assess if AI generated codes are actually doing the steps according to out sample type and condition rather than just generalizing the things. Similarly, doing the each steps separately like in this lab would help to find the mistakes after each steps as we do multiQC in almost all steps or we check that stats. This was missing in the AI's version which was prepared to run at once. Hence, doing each steps turn by turn, I would be able to things much faster and in efficient way. 
